@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIG ZERO DOCK</title>
+<meta name="claude:search" content="Product page for BIG ZERO DOCK, a modular desk power station in walnut and aluminium. A scroll-driven 3D story shows modules popping out, a retractable USB-C cable and a tilting wireless pad, then a configurator lets you pick a 3-bay or 4-bay base and choose each module. Also known as a modular charging dock or power bank station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One visual world: warm studio dark. Walnut and brushed aluminium, brass for contacts and calls to action. Layout: fixed 3D stage, copy rides over it. */
+:root{--ink:#15120f;--ink2:#1e1a16;--paper:#f1ebe0;--mute:#a69e90;--brass:#d2ad63;--walnut:#7a4a2b;--line:rgba(241,235,224,.14);
+--display:"Archivo","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:.98}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 62% 38%,#2a231c 0%,#181410 55%,#0f0d0a 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.gl-ready #gl{opacity:1}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 80% at 50% 45%,transparent 55%,rgba(8,6,4,.55) 100%)}
+.no-webgl #stage{background:#15120f url(img/concept-render.jpg) center/cover}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);background:linear-gradient(rgba(21,18,15,.7),rgba(21,18,15,0))}
+.brand{font:800 15px/1 var(--display);font-stretch:125%;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;border:2px solid var(--brass);display:block}
+.nav nav{display:flex;gap:26px;align-items:center;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.nav nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+.nav nav a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--brass);color:var(--ink);background:var(--brass);padding:13px 22px;border-radius:999px;font:600 14px var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#e0be7d}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--paper);background:transparent}
+.nav .btn{padding:9px 16px;font-size:12px;color:var(--ink)}
+@media (max-width:760px){.nav nav a:not(.btn){display:none}}
+</style>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+<header class="nav">
+  <a class="brand" href="#story" data-go="#story" aria-label="BIG ZERO DOCK, top of page"><i></i>BIG ZERO DOCK</a>
+  <nav aria-label="Page"><a href="#how" data-go="#how">How it works</a><a href="#modules" data-go="#modules">Modules</a><a href="#sizes" data-go="#sizes">Sizes</a><a class="btn" href="#build" data-go="#build">Build yours</a></nav>
+</header>
+
+<style>
+#story{position:relative;z-index:2}
+.beat{position:relative;height:calc(var(--w) * 112svh);padding:0 clamp(18px,6vw,96px)}
+.copy{position:sticky;top:24svh;max-width:29rem;will-change:transform,opacity}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:18px;display:flex;gap:12px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--brass)}
+.copy h1{font-size:clamp(3.4rem,9.4vw,8.6rem);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.86;margin-left:-.04em}
+.copy h2{font-size:clamp(2.6rem,6.2vw,5.4rem);font-weight:800;font-stretch:118%;letter-spacing:-.015em}
+.copy p{margin-top:22px;color:#d8d1c4;font-size:clamp(1rem,1.25vw,1.15rem);max-width:26rem}
+.hero .copy{top:26svh;max-width:44rem}
+.copy.high{top:11svh;max-width:46rem}
+.copy.high p{max-width:34rem}
+.hero .copy p{font-size:clamp(1.1rem,1.7vw,1.4rem);max-width:28rem}
+.actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hint{position:absolute;left:clamp(18px,6vw,96px);bottom:5svh;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;gap:12px;align-items:center}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.step{font:500 12px var(--mono);color:var(--mute);letter-spacing:.12em}
+@media (max-width:800px){
+ .copy{top:auto;bottom:5svh;max-width:none;padding:22px 20px 20px;margin:0 -20px;background:linear-gradient(to top,rgba(15,13,10,.94) 62%,rgba(15,13,10,0))}
+ .beat{display:flex;flex-direction:column;justify-content:flex-end}
+ .hero .copy{padding-top:60px}
+ .hint{display:none}
+}
+</style>
+<main id="story">
+  <section class="beat hero" data-w="1" id="top" style="--w:1">
+    <div class="copy">
+      <div class="eyebrow">Modular desk power · concept</div>
+      <h1>BIG ZERO DOCK</h1>
+      <p>A block of walnut that hands out power. Four bays, each one a module you choose.</p>
+      <div class="actions"><a class="btn" href="#build" data-go="#build">Build yours</a><a class="btn ghost" href="#how" data-go="#how">See how it works</a></div>
+    </div>
+    <div class="hint">Scroll</div>
+  </section>
+
+  <section class="beat" data-w="1.3" id="how" style="--w:1.3">
+    <div class="copy">
+      <div class="eyebrow"><span class="step">01</span>Push</div>
+      <h2>Press once. It pops.</h2>
+      <p>Every module sits flush inside the dock, so the front reads as one clean surface. A light press releases a spring latch and the module comes to meet your hand.</p>
+    </div>
+  </section>
+
+  <section class="beat" data-w="1.4" style="--w:1.4">
+    <div class="copy">
+      <div class="eyebrow"><span class="step">02</span>Pull</div>
+      <h2>The cable lives in the front.</h2>
+      <p>A Cable Bank keeps a braided USB-C cable behind a flush magnetic head. Pull it to your phone. Let go and it winds back in. Nothing left on the desk.</p>
+    </div>
+  </section>
+
+  <section class="beat" data-w="1.4" style="--w:1.4">
+    <div class="copy">
+      <div class="eyebrow"><span class="step">03</span>Tilt</div>
+      <h2>A stand on top.</h2>
+      <p>A magnetic wireless pad sits in the walnut. Lift it to forty degrees and your phone charges at reading height, in line with your screen.</p>
+    </div>
+  </section>
+
+  <style>
+  .mods{display:grid;gap:10px;margin-top:26px;max-width:27rem}
+  .mod{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(21,18,15,.55);backdrop-filter:blur(8px);transition:border-color .3s,background .3s,transform .3s;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+  .mod b{font:700 16px var(--display);font-stretch:112%;letter-spacing:.02em}
+  .mod span{color:var(--mute);font-size:14px;line-height:1.4}
+  .mod small{grid-column:1/-1;font:400 11px var(--mono);color:var(--mute);letter-spacing:.06em}
+  .mod.on{border-color:var(--brass);background:rgba(210,173,99,.1);transform:translateX(6px)}
+  .mod.on b{color:var(--brass)}
+  .cap{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+  .cap b{color:var(--paper);font-weight:500}
+  </style>
+  <section class="beat" data-w="2.6" id="modules" style="--w:2.6">
+    <div class="copy">
+      <div class="eyebrow"><span class="step">04</span>Modules</div>
+      <h2>Pick what each bay does.</h2>
+      <div class="mods">
+        <div class="mod" data-type="A"><b>Cable Bank</b><span>Power bank with the retractable USB-C cable.</span><small>Concept spec · 5,000 mAh · 30 W</small></div>
+        <div class="mod" data-type="B"><b>Duo Bank</b><span>Power bank with two USB-C ports.</span><small>Concept spec · 5,000 mAh · 2 × USB-C</small></div>
+        <div class="mod" data-type="C"><b>Duo Port</b><span>Two USB-C ports fed by the dock. No battery.</span><small>Concept spec · 2 × USB-C · powered by the dock</small></div>
+      </div>
+      <div class="cap">Now showing: <b id="mod-caption">Cable Bank</b></div>
+    </div>
+  </section>
+
+  <style>
+  .size-tags{position:fixed;z-index:3;inset:0;pointer-events:none}
+  .size-tag{position:absolute;opacity:0;text-align:center;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .size-tag b{display:block;font:800 clamp(1.6rem,3vw,2.6rem) var(--display);font-stretch:120%;color:var(--paper);letter-spacing:0;margin-bottom:4px}
+  .size-tag i{display:block;height:1px;width:100%;background:var(--brass);margin-top:10px;position:relative}
+  </style>
+  <section class="beat" data-w="1.6" id="sizes" style="--w:1.6">
+    <div class="copy high">
+      <div class="eyebrow"><span class="step">05</span>Sizes</div>
+      <h2>Three bays or four.</h2>
+      <p>The same walnut wedge in two widths. Every base ships with one Cable Bank and the rest Duo Ports. Swap any of them for something else.</p>
+    </div>
+  </section>
+  <div class="size-tags" aria-hidden="true"><div class="size-tag"><b>3 bays</b>200 mm wide<i></i></div><div class="size-tag"><b>4 bays</b>260 mm wide<i></i></div></div>
+</main>
+
+<style>
+#build{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-columns:1fr minmax(340px,470px);gap:0;padding:10svh clamp(16px,4vw,56px) 10svh clamp(16px,4vw,56px);align-items:center}
+#build-view{min-height:78svh;cursor:grab;touch-action:pan-y}
+#build-view:active{cursor:grabbing}
+.panel{background:rgba(26,22,18,.86);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,32px)}
+.panel h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:800;font-stretch:118%;margin-bottom:6px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:22px}
+.lbl{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.size-opt{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.size-opt b{display:block;font:700 17px var(--display);font-stretch:112%}
+.size-opt span{font-size:13px;color:var(--mute)}
+.size-opt.on{border-color:var(--brass);background:rgba(210,173,99,.1)}
+.slot-row{display:grid;gap:8px;margin-bottom:12px}
+.slot-name{font:500 12px var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;text-align:left;cursor:pointer;font:inherit;display:grid;gap:2px;transition:border-color .2s,background .2s}
+.opt b{font:600 13px var(--body)}
+.opt i{font:400 11px var(--mono);color:var(--mute);font-style:normal}
+.opt:hover{border-color:rgba(241,235,224,.4)}
+.opt.on{border-color:var(--brass);background:rgba(210,173,99,.12)}
+.opt.on i{color:var(--brass)}
+.sum{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:7px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.sum .total{font:800 28px var(--display);font-stretch:115%;margin-top:6px;align-items:baseline}
+.sum small{color:var(--mute);font-size:12px}
+.panel .btn{width:100%;justify-content:center;margin-top:18px}
+.note{margin-top:12px;font-size:12px;color:var(--mute)}
+#toast{position:fixed;z-index:30;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--paper);color:var(--ink);padding:14px 20px;border-radius:14px;font-size:14px;max-width:min(92vw,460px);transition:all .35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){#build{grid-template-columns:1fr;padding-top:0}#build-view{min-height:56svh}}
+</style>
+<section id="build" aria-labelledby="build-h">
+  <div id="build-view" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="build-h">Build yours</h2>
+    <p class="sub">Choose a size, then a module for each bay. Drag the dock to look around.</p>
+    <div class="lbl">Size</div>
+    <div class="sizes" role="radiogroup" aria-label="Dock size">
+      <button type="button" id="size-3" class="size-opt" data-n="3" role="radio" aria-checked="false"><b>3 bays</b><span>200 mm · from €149</span></button>
+      <button type="button" id="size-4" class="size-opt on" data-n="4" role="radio" aria-checked="true"><b>4 bays</b><span>260 mm · from €189</span></button>
+    </div>
+    <div class="lbl">Modules</div>
+    <div id="slots"></div>
+    <div class="sum" aria-live="polite">
+      <div><span id="sum-base">4-bay base</span><span id="sum-base-p">€189</span></div>
+      <div><span id="sum-mods">Module changes</span><span id="sum-mods-p">—</span></div>
+      <small id="sum-list"></small>
+      <div class="total"><span>Total</span><span id="sum-total">€189</span></div>
+    </div>
+    <button type="button" class="btn" id="add">Add to cart</button>
+    <p class="note">Concept page: prices are placeholders and checkout is not connected.</p>
+  </div>
+</section>
+<div id="toast" role="status">Added to the demo cart. Checkout isn't connected on this page, so nothing was charged.</div>
+
+<style>
+.dark{position:relative;z-index:2;background:var(--ink);padding:clamp(64px,10vw,140px) clamp(18px,6vw,96px)}
+.concept{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;max-width:1280px;margin:0 auto}
+.concept img{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
+.concept h2{font-size:clamp(2.2rem,4.4vw,3.8rem);font-weight:800;font-stretch:118%}
+.concept p{color:#d8d1c4;margin-top:18px;max-width:30rem}
+.concept small{display:block;margin-top:18px;font:400 12px var(--mono);color:var(--mute);letter-spacing:.06em}
+.specs{max-width:1280px;margin:clamp(56px,8vw,110px) auto 0}
+.specs h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;font-stretch:118%;margin-bottom:22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 10px;border-top:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+th{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:0}
+td:first-child{color:var(--mute);width:34%}
+.tag{font:400 11px var(--mono);letter-spacing:.08em;color:var(--brass);white-space:nowrap}
+.tbl{overflow-x:auto}
+footer{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line);padding:30px clamp(18px,6vw,96px) 44px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font:800 13px var(--display);font-stretch:125%;letter-spacing:.14em;color:var(--paper)}
+@media (max-width:860px){.concept{grid-template-columns:1fr}}
+</style>
+<section class="dark" id="design">
+  <div class="concept">
+    <img src="img/concept-render.jpg" alt="Concept render of a low walnut wedge dock with a row of aluminium power modules, one popped forward on a cable to a phone, and a magnetic pad on top" width="1506" height="1056">
+    <div>
+      <div class="eyebrow">Where it started</div>
+      <h2>One object, not a tangle.</h2>
+      <p>The idea was a charging station that looks like furniture. Walnut for warmth, aluminium for the parts you touch, and a front with hairline seams so the modules disappear until you need them.</p>
+      <small>Concept render. The 3D model above is built from the real part dimensions.</small>
+    </div>
+  </div>
+  <div class="specs">
+    <h2>Specifications</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Item</th><th>Value</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Footprint</td><td>200 × 150 mm (3 bays) · 260 × 150 mm (4 bays)</td><td class="tag">From 3D model</td></tr>
+        <tr><td>Height</td><td>32 mm at the front rising to 75 mm at the back</td><td class="tag">From 3D model</td></tr>
+        <tr><td>Module size</td><td>54 × 20 × 118 mm, 0.4 mm hairline gap in the bay</td><td class="tag">From 3D model</td></tr>
+        <tr><td>Pad tilt</td><td>Up to 40° from the sloped top</td><td class="tag">From 3D model</td></tr>
+        <tr><td>Materials</td><td>Walnut body, brushed aluminium front plate and modules</td><td class="tag">Design intent</td></tr>
+        <tr><td>Module capacity and power</td><td>Cable Bank 5,000 mAh · 30 W. Duo Bank 5,000 mAh · 2 × USB-C. Duo Port 2 × USB-C from the dock.</td><td class="tag">Placeholder</td></tr>
+        <tr><td>Wall input</td><td>USB-C Power Delivery, rating to be decided</td><td class="tag">Placeholder</td></tr>
+        <tr><td>Prices</td><td>Shown in the configurator in euros</td><td class="tag">Placeholder</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+<footer><span><b>BIG ZERO DOCK</b> &nbsp;Concept page. Specifications and prices are placeholders.</span><span>Walnut · Aluminium · Modular</span></footer>
+
+<script>
+window.BZD_CONFIG = {
+  currency: "€",
+  prices: { base3: 149, base4: 189, A: 59, B: 69, C: 29 },
+  names: { A: { name: "Cable Bank" }, B: { name: "Duo Bank" }, C: { name: "Duo Port" } },
+  includes: { 3: "1 Cable Bank + 2 Duo Port", 4: "1 Cable Bank + 3 Duo Port" }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
